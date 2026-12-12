@@ -184,6 +184,9 @@
     }
 
     .role { margin: 0; font-family: var(--sc); font-size: 16px; letter-spacing: .22em; color: var(--brass); }
+    .cred-link { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; transition: color .2s, border-color .2s; }
+    .cred-link:hover { color: var(--ink, inherit); border-bottom-style: solid; }
+    .footer a, .chat-bubble a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .credentials { margin: 14px 0 0; font-family: var(--sc); font-size: 14px; letter-spacing: .22em; color: var(--muted); }
     .intro { margin: 32px 0 0; max-width: 520px; font-size: 24px; line-height: 1.45; }
 
@@ -681,7 +684,7 @@
         <h1>Asaf Rubin</h1>
         <div class="rule"></div>
         <p class="role">Leadership Advisory · Data Analytics · Governance Research</p>
-        <p class="credentials">PhD | MBA</p>
+        <p class="credentials"><a class="cred-link" href="https://asafrubin00.github.io/phd-thesis/" title="Read the thesis">PhD</a> | MBA</p>
         <p class="intro">Research professional with a background in board &amp; CEO advisory. Currently based in London.</p>
         <div class="quick-links" aria-label="Profile links">
           <a class="email-link" href="mailto:rubin.asaf01@gmail.com?subject=Website%20enquiry">Email</a>
@@ -911,7 +914,7 @@
           </div>
         </form>
       </div>
-      <footer class="footer">© 2026 Asaf Rubin &nbsp;·&nbsp; Leadership Advisory / Data Analytics / Governance Research</footer>
+      <footer class="footer">© 2026 Asaf Rubin &nbsp;·&nbsp; Leadership Advisory / Data Analytics / Governance Research &nbsp;·&nbsp; <a href="https://asafrubin00.github.io/phd-thesis/">PhD thesis: web edition</a></footer>
     </section>
   </main>
 
@@ -943,10 +946,23 @@
     const chatHistory = [];
     const maxChatHistory = 8;
 
+
+    function setLinkedText(el, text){
+      // plain text, with bare https:// URLs turned into links (no HTML from the model is ever inserted)
+      el.textContent = "";
+      const re = /https?:\/\/[^\s<>"')\]]+/g; let last = 0, m;
+      while ((m = re.exec(text))) {
+        let url = m[0].replace(/[.,;:!?]+$/, "");
+        el.append(document.createTextNode(text.slice(last, m.index)));
+        const a = document.createElement("a"); a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        el.append(a); last = m.index + url.length;
+      }
+      el.append(document.createTextNode(text.slice(last)));
+    }
     function addChatBubble(role, text, extraClass = "") {
       const bubble = document.createElement("div");
       bubble.className = `chat-bubble ${role} ${extraClass}`.trim();
-      bubble.textContent = text;
+      setLinkedText(bubble, text);
       chatLog.appendChild(bubble);
       chatLog.scrollTop = chatLog.scrollHeight;
       return bubble;
