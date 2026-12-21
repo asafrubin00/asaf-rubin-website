@@ -226,9 +226,6 @@
     }
 
     .chat-copy p.lede { margin: 24px 0 0; color: var(--muted); font-size: 20px; }
-    .chat-points { margin: 22px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 18px; line-height: 1.45; }
-    .chat-points li { padding-left: 22px; position: relative; margin: 6px 0; }
-    .chat-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 1px; background: var(--brass); }
     .chat-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; }
 
     .chat-widget {
@@ -611,7 +608,6 @@
       .chat-copy p.lede { margin-top: 10px; font-size: 16px; line-height: 1.4; }
       .chat-actions { margin-top: 14px; flex-wrap: nowrap; gap: 10px; }
       .chat-actions .btn { padding: 10px 16px; font-size: 12px; letter-spacing: .14em; white-space: nowrap; }
-      .chat-points { display: none; }
       .chat-widget { height: max(420px, calc(100dvh - 300px)); border-radius: 18px; }
       .chat-widget-bar { padding: 12px 16px; }
       .chat-log { padding: 14px 16px 6px; gap: 11px; }
@@ -702,11 +698,6 @@
         <p class="eyebrow">CV Chatbot</p>
         <h2>Skip the CV. Ask me.</h2>
         <p class="lede">An AI version of me, grounded in a profile I keep up to date. Tell it who you are and it will tailor its answers to you.</p>
-        <ul class="chat-points">
-          <li>Hiring for AI adoption? Ask what I have built and how people came to use it.</li>
-          <li>In governance or board advisory? Ask about Russell Reynolds and INSEAD.</li>
-          <li>Just curious? Ask how to pronounce my name.</li>
-        </ul>
         <div class="chat-actions">
           <a class="btn" href="https://asaf-cv-chatbot.vercel.app/">Open full screen</a>
           <a class="btn secondary" href="#contact">Contact me</a>
